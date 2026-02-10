@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San Valentín 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff, #ffe6ee);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      margin-bottom: 15px;
+    }
+
+    img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 20px;
+      margin: 15px auto 20px auto;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 14px 26px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #si {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #666;
+      color: white;
+      position: absolute;
+    }
+
+    .effect {
+      position: fixed;
+      font-size: 22px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-250px) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Valentina 💕<br>¿Quieres ser mi San Valentín?</h1>
+
+    <!-- 📸 IMAGEN CENTRADA -->
+    <img src="foto.jpg" alt="Foto especial">
+
+    <button id="si">Sí ❤️</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <!-- 🎵 Música romántica -->
+  <audio id="musica" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const siBtn = document.getElementById("si");
+    const musica = document.getElementById("musica");
+
+    function moverNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moverNo);
+    noBtn.addEventListener("touchstart", moverNo);
+
+    siBtn.addEventListener("click", () => {
+      musica.play();
+
+      for (let i = 0; i < 40; i++) {
+        crearEfecto("❤️");
+        crearEfecto("🎉");
+      }
+
+      setTimeout(() => {
+        alert("¡Sabía que dirías que sí, Valentina! 💖");
+      }, 700);
+    });
+
+    function crearEfecto(simbolo) {
+      const el = document.createElement("div");
+      el.className = "effect";
+      el.innerHTML = simbolo;
+      el.style.left = Math.random() * window.innerWidth + "px";
+      el.style.top = window.innerHeight + "px";
+      document.body.appendChild(el);
+
+      setTimeout(() => el.remove(), 3000);
+    }
+  </script>
+
+</body>
+</html>
+<script>
+  // 💕 Corazones automáticos en el fondo
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "background-heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 700);
+</script>
